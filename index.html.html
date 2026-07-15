@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Присоединяйся к нашему Discord серверу</title>
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b0b12;
+            --bg-card: rgba(20, 20, 35, 0.7);
+            --bg-card-hover: rgba(28, 28, 48, 0.85);
+            --primary: #5865F2;
+            --primary-light: #7983f5;
+            --primary-glow: rgba(88, 101, 242, 0.4);
+            --green: #57F287;
+            --green-glow: rgba(87, 242, 135, 0.35);
+            --red: #ED4245;
+            --text: #e8e8f0;
+            --text-secondary: #a0a0bb;
+            --text-muted: #6b6b80;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-focus: rgba(88, 101, 242, 0.5);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-lg: 24px;
+            --shadow-lg: 0 25px 60px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 80px rgba(88, 101, 242, 0.25);
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- Canvas фон --- */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* --- Контейнер --- */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- Навигация --- */
+        .nav {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 32px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(10, 10, 20, 0.5);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+        .nav-logo .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 12px var(--green-glow);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                box-shadow: 0 0 8px var(--green-glow);
+            }
+            50% {
+                box-shadow: 0 0 22px var(--green-glow), 0 0 40px rgba(87, 242, 135, 0.2);
+            }
+        }
+        .nav-cta {
+            padding: 10px 22px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            letter-spacing: -0.2px;
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-cta:hover {
+            background: var(--primary-light);
+            box-shadow: 0 8px 30px var(--primary-glow);
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 80px 24px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            background: rgba(88, 101, 242, 0.12);
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary-light);
+            margin-bottom: 28px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        .hero-badge .live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse-dot 1.8s ease-in-out infinite;
+        }
+        .hero-title {
+            font-size: clamp(2.4rem, 5.5vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+            background: linear-gradient(135deg, #ffffff 0%, #c0c0e0 50%, #a0b0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 550px;
+            margin: 0 auto 36px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            line-height: 1.7;
+        }
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+            box-shadow: 0 10px 35px var(--primary-glow);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50px;
+            background: linear-gradient(135deg, transparent 40%, rgba(255, 255, 255, 0.15) 50%, transparent 60%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        .hero-btn:hover::after {
+            transform: translateX(100%);
+        }
+        .hero-btn:hover {
+            background: var(--primary-light);
+            box-shadow: 0 15px 45px var(--primary-glow), 0 0 100px rgba(88, 101, 242, 0.3);
+            transform: translateY(-3px);
+        }
+        .hero-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #fff;
+        }
+        .hero-stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Карточки особенностей --- */
+        .features {
+            position: relative;
+            z-index: 1;
+            padding: 40px 24px 80px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 24px;
+            transition: var(--transition);
+            cursor: default;
+        }
+        .feature-card:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            background: rgba(88, 101, 242, 0.15);
+            color: var(--primary-light);
+        }
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* --- Модальное окно --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .modal {
+            background: rgba(22, 22, 40, 0.95);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px 28px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            transform: translateY(30px) scale(0.96);
+            transition: transform var(--transition-slow);
+            position: relative;
+        }
+        .modal-overlay.active .modal {
+            transform: translateY(0) scale(1);
+        }
+        .modal-close {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            line-height: 1;
+        }
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+        }
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+            text-align: center;
+        }
+        .modal-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+            letter-spacing: -0.2px;
+        }
+        .form-group label .required {
+            color: var(--red);
+            margin-left: 2px;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--border-focus);
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 0 0 4px rgba(88, 101, 242, 0.08);
+        }
+        .form-group textarea {
+            min-height: 90px;
+            max-height: 180px;
+        }
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a0a0bb' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 40px;
+        }
+        .form-group select option {
+            background: #1a1a30;
+            color: #fff;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .checkbox-group label {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            line-height: 1.5;
+            margin-bottom: 0;
+            font-weight: 400;
+        }
+        .checkbox-group label a {
+            color: var(--primary-light);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: -0.2px;
+            margin-top: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .submit-btn:hover {
+            background: var(--primary-light);
+            box-shadow: 0 10px 30px var(--primary-glow);
+        }
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .submit-btn .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2.5px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin: 0 auto;
+        }
+        .submit-btn.loading .btn-text {
+            display: none;
+        }
+        .submit-btn.loading .spinner {
+            display: block;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* --- Успех --- */
+        .success-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--transition);
+            padding: 20px;
+        }
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .success-card {
+            background: rgba(22, 22, 40, 0.95);
+            border: 1px solid rgba(87, 242, 135, 0.3);
+            border-radius: var(--radius-lg);
+            padding: 40px 28px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 60px rgba(87, 242, 135, 0.15);
+            transform: translateY(20px) scale(0.95);
+            transition: transform var(--transition-slow);
+        }
+        .success-overlay.active .success-card {
+            transform: translateY(0) scale(1);
+        }
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(87, 242, 135, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2.2rem;
+        }
+        .success-card h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .success-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .success-card .close-success {
+            padding: 12px 28px;
+            background: var(--green);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .success-card .close-success:hover {
+            box-shadow: 0 8px 25px var(--green-glow);
+            transform: translateY(-2px);
+        }
+
+        /* --- Футер --- */
+        .footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 30px 24px;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+        .footer a {
+            color: var(--primary-light);
+            text-decoration: none;
+        }
+
+        /* --- Адаптив --- */
+        @media (max-width: 768px) {
+            .nav {
+                padding: 16px 20px;
+            }
+            .nav-cta {
+                padding: 8px 16px;
+                font-size: 0.8rem;
+            }
+            .hero {
+                padding: 50px 20px 40px;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+            .hero-btn {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+            .hero-stats {
+                gap: 24px;
+            }
+            .hero-stat-value {
+                font-size: 1.5rem;
+            }
+            .modal {
+                padding: 28px 18px 22px;
+            }
+        }
+        @media (max-width: 400px) {
+            .hero-title {
+                font-size: 1.6rem;
+            }
+            .hero-stats {
+                gap: 16px;
+            }
+            .hero-stat-value {
+                font-size: 1.2rem;
+            }
+            .hero-stat-label {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Частицы -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Навигация -->
+    <nav class="nav">
+        <a href="#" class="nav-logo">
+            <span class="dot"></span> Наш Сервер
+        </a>
+        <button class="nav-cta" onclick="openModal()">Подать заявку</button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-badge">
+            <span class="live-dot"></span> Набор открыт
+        </div>
+        <h1 class="hero-title">Добро пожаловать в<br>наше сообщество</h1>
+        <p class="hero-subtitle">
+            Уютный Discord-сервер для общения, игр и совместного времяпрепровождения.
+            Подай заявку — и стань частью нашей дружной команды!
+        </p>
+        <button class="hero-btn" onclick="openModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+            </svg>
+            Присоединиться
+        </button>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-value">500+</div>
+                <div class="hero-stat-label">Участников</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">24/7</div>
+                <div class="hero-stat-label">Активность</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-value">50+</div>
+                <div class="hero-stat-label">Каналов</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Особенности -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3>Игровые сессии</h3>
+                <p>Регулярные совместные игры, турниры и игровые вечера с голосовым чатом.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3>Живое общение</h3>
+                <p>Активные текстовые и голосовые каналы. Всегда есть с кем поболтать.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎁</div>
+                <h3>Конкурсы и ивенты</h3>
+                <p>Розыгрыши, конкурсы, киновечера и многое другое каждую неделю.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Модерация 24/7</h3>
+                <p>Уютная атмосфера без токсичности. Команда модераторов всегда на страже.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>Умные боты</h3>
+                <p>Музыка, автоматизация, уровни — наши боты делают сервер ещё круче.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>Друзья со всего мира</h3>
+                <p>Интернациональное сообщество. Найди друзей из разных стран.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        © 2024 Наш Discord Сервер. Все права защищены.
+        <br>Сайт работает на Webhook Discord · <a href="#" onclick="openModal()">Подать заявку</a>
+    </footer>
+
+    <!-- Модальное окно с формой -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2 class="modal-title">Заявка на вступление</h2>
+            <p class="modal-subtitle">Заполни форму, и мы рассмотрим твою заявку</p>
+            <form id="applicationForm" onsubmit="submitApplication(event)">
+                <div class="form-group">
+                    <label for="discordUsername">Discord username <span class="required">*</span></label>
+                    <input type="text" id="discordUsername"
+                    placeholder="username#0000 или @username"
+                    required maxlength="64"
+                    autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="age">Возраст</label>
+                    <select id="age">
+                        <option value="">Не указано</option>
+                        <option value="13-17">13–17</option>
+                        <option value="18-21">18–21</option>
+                        <option value="22-25">22–25</option>
+                        <option value="26-30">26–30</option>
+                        <option value="30+">30+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reason">Почему хочешь присоединиться? <span class="required">*</span></label>
+                    <textarea id="reason"
+                    placeholder="Расскажи немного о себе и почему тебе интересен наш сервер..."
+                required maxlength="1000"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="source">Откуда узнал(а) о сервере?</label>
+                <select id="source">
+                    <option value="">Не указано</option>
+                    <option value="friends">Друзья</option>
+                    <option value="social">Соцсети / YouTube</option>
+                    <option value="search">Поиск (Google и т.д.)</option>
+                    <option value="other_server">Другой Discord-сервер</option>
+                    <option value="other">Другое</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rulesAgreed" required>
+                    <label for="rulesAgreed">
+                        Я согласен(на) с <a href="#" target="_blank">правилами сервера</a> и подтверждаю, что мне есть 13 лет <span class="required">*</span>
+                    </label>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span class="btn-text">Отправить заявку</span>
+                <div class="spinner"></div>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Успех -->
+<div class="success-overlay" id="successOverlay">
+    <div class="success-card">
+        <div class="success-icon">✅</div>
+        <h2>Заявка отправлена!</h2>
+        <p>
+            Спасибо! Твоя заявка уже у модераторов.
+            Мы рассмотрим её в ближайшее время. Проверяй личные сообщения в Discord!
+        </p>
+        <button class="close-success" onclick="closeSuccess()">Понятно</button>
+    </div>
+</div>
+
+<script>
+    // ============================================
+    // ⚙️ НАСТРОЙКИ — ЗАМЕНИ НА СВОИ ДАННЫЕ
+    // ============================================
+    const CONFIG = {
+        // Discord Webhook URL — ОБЯЗАТЕЛЬНО ЗАМЕНИТЬ!
+        // 1. Зайди в настройки канала Discord → Интеграции → Webhooks → Новый вебхук
+        // 2. Скопируй URL вида: https://discord.com/api/webhooks/XXX/YYY
+        // 3. Вставь его ниже вместо ПЛЕЙСХОЛДЕРА
+        webhookUrl: 'https://discord.com/api/webhooks/1526935272011333785/DLnIUhqojyYBy_ch471oJX4cdUIrrvCdbcc-ES3M45LSG5BG4nD-jfdencTLGeqUl0Dz',
+
+        // Название сервера (отображается на сайте)
+        serverName: 'ЭТО МОЙ СЕРВЕР',
+
+        // Цвет эмбеда в Discord (HEX без #)
+        embedColor: '5865F2',
+
+        // Аватар вебхука (можно оставить пустым для стандартного)
+        webhookAvatar: '',
+    };
+
+    // ============================================
+    // ЧАСТИЦЫ НА ФОНЕ
+    // ============================================
+    (function() {
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const maxParticles = 80;
+        let animFrame;
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = -10;
+                this.size = Math.random() * 2.2 + 0.6;
+                this.speedY = Math.random() * 0.4 + 0.1;
+                this.speedX = (Math.random() - 0.5) * 0.3;
+                this.opacity = Math.random() * 0.6 + 0.2;
+                this.twinkleSpeed = Math.random() * 0.02 + 0.005;
+                this.twinkleOffset = Math.random() * Math.PI * 2;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.opacity += Math.sin(Date.now() * this.twinkleSpeed + this.twinkleOffset) * 0.005;
+                this.opacity = Math.max(0.1, Math.min(0.8, this.opacity));
+                if (this.y > canvas.height + 10 || this.x < -10 || this.x > canvas.width + 10) {
+                    this.reset();
+                    this.y = -10;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(160,170,220,${this.opacity})`;
+                ctx.fill();
+                // Свечение
+                if (this.size > 1.4) {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size * 2.5, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(120,140,220,${this.opacity * 0.15})`;
+                    ctx.fill();
+                }
+            }
+        }
+
+        for (let i = 0; i < maxParticles; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            // Линии между близкими частицами
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 100) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(130,150,210,${0.04 * (1 - dist / 100)})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+            animFrame = requestAnimationFrame(animate);
+        }
+        animate();
+    })();
+
+    // ============================================
+    // МОДАЛЬНОЕ ОКНО
+    // ============================================
+    const modalOverlay = document.getElementById('modalOverlay');
+    const successOverlay = document.getElementById('successOverlay');
+    const applicationForm = document.getElementById('applicationForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function openModal() {
+        modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        // Сброс формы
+        applicationForm.reset();
+        submitBtn.classList.remove('loading');
+    }
+
+    function closeModal() {
+        modalOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    function closeSuccess() {
+        successOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Закрытие по клику на оверлей
+    modalOverlay.addEventListener('click', function(e) {
+        if (e.target === modalOverlay) closeModal();
+    });
+    successOverlay.addEventListener('click', function(e) {
+        if (e.target === successOverlay) closeSuccess();
+    });
+
+    // Закрытие по Escape
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            if (successOverlay.classList.contains('active')) closeSuccess();
+            else if (modalOverlay.classList.contains('active')) closeModal();
+        }
+    });
+
+    // ============================================
+    // ОТПРАВКА ЗАЯВКИ
+    // ============================================
+    async function submitApplication(event) {
+        event.preventDefault();
+
+        // Проверка webhook URL
+        if (!CONFIG.webhookUrl || CONFIG.webhookUrl.includes('ВАШ_АЙДИ_ВЕБХУКА')) {
+            alert(
+                '⚠️ Webhook ещё не настроен!\n\n' +
+                'Замени CONFIG.webhookUrl в коде на свой Discord Webhook URL.\n' +
+                'Инструкция в комментариях внутри <script>.'
+            );
+            return;
+        }
+
+        // Блокировка кнопки
+        submitBtn.classList.add('loading');
+        submitBtn.disabled = true;
+
+        // Сбор данных
+        const discordUsername = document.getElementById('discordUsername').value.trim();
+        const age = document.getElementById('age').value;
+        const reason = document.getElementById('reason').value.trim();
+        const source = document.getElementById('source').value;
+        const sourceLabel = document.getElementById('source').selectedOptions[0]?.text || 'Не указано';
+        const ageLabel = document.getElementById('age').selectedOptions[0]?.text || 'Не указано';
+
+        // Формируем Embed для Discord
+        const embed = {
+            title: '📩 Новая заявка на вступление',
+            color: parseInt(CONFIG.embedColor, 16),
+            timestamp: new Date().toISOString(),
+            fields: [{
+                name: '👤 Discord Username',
+                value: discordUsername || 'Не указано',
+                inline: true,
+            }, {
+                name: '🎂 Возраст',
+                value: ageLabel,
+                inline: true,
+            }, {
+                name: '📝 Причина',
+                value: reason || 'Не указано',
+                inline: false,
+            }, {
+                name: '🔍 Откуда узнал(а)',
+                value: sourceLabel,
+                inline: true,
+            }, {
+                name: '🕐 Время заявки',
+                value: new Date().toLocaleString('ru-RU', { timeZone: 'Europe/Moscow' }) + ' (МСК)',
+                inline: true,
+            }, ],
+            footer: {
+                text: 'Заявка с сайта · Ожидает рассмотрения ботом',
+            },
+        };
+
+        const payload = {
+            embeds: [embed],
+            username: CONFIG.serverName + ' · Заявки',
+            avatar_url: CONFIG.webhookAvatar || undefined,
+        };
+
+        try {
+            const response = await fetch(CONFIG.webhookUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+
+            if (response.ok) {
+                // Успех
+                closeModal();
+                setTimeout(() => {
+                    successOverlay.classList.add('active');
+                }, 350);
+            } else {
+                const errText = await response.text();
+                console.error('Webhook error:', response.status, errText);
+                alert('❌ Ошибка при отправке заявки.\nКод: ' + response.status +
+                    '\nПроверь правильность Webhook URL.');
+            }
+        } catch (err) {
+            console.error('Fetch error:', err);
+            alert('❌ Не удалось связаться с Discord.\nПроверь интернет-соединение и Webhook URL.');
+        } finally {
+            submitBtn.classList.remove('loading');
+            submitBtn.disabled = false;
+        }
+    }
+</script>
+</body>
+</html>
